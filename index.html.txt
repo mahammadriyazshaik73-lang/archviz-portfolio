@@ -1,0 +1,523 @@
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArchViz | Premium 3D Visualization Portfolio</title>
+    
+    <!-- Google Fonts: Playfair Display (Editorial) & Manrope (Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Tailwind Config for specific colors/fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            900: '#1c1917',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Hide scrollbar for cleaner look */
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+        body::-webkit-scrollbar-track {
+            background: #fafaf9;
+        }
+        body::-webkit-scrollbar-thumb {
+            background: #d6d3d1;
+            border-radius: 4px;
+        }
+
+        /* Custom Cursor Styling */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #1c1917;
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(28, 25, 23, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        
+        /* Hover state for cursor */
+        body.hovering .cursor-outline {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(28, 25, 23, 0.05);
+            border-color: transparent;
+        }
+
+        /* Image Hover Effects */
+        .project-card {
+            overflow: hidden;
+        }
+        .project-img {
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+
+        /* Text selection color */
+        ::selection {
+            background: #e7e5e4;
+            color: #1c1917;
+        }
+        
+        /* Loader */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: #1c1917;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fafaf9;
+        }
+        
+        .line-mask {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased selection:bg-stone-200 cursor-none">
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Loading Screen -->
+    <div class="loader">
+        <div class="text-center">
+            <h2 class="font-serif text-3xl md:text-5xl italic tracking-wide opacity-0 load-text">Light. Texture. Form.</h2>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 left-0 px-6 py-6 md:px-12 md:py-8 flex justify-between items-center mix-blend-difference text-stone-900 md:text-stone-50 transition-colors duration-300" id="navbar">
+        <a href="#" class="text-lg font-serif font-semibold tracking-widest hover-trigger nav-item">ARCHVIZ.</a>
+        
+        <div class="hidden md:flex gap-8 text-sm font-medium tracking-wide">
+            <a href="#work" class="hover:opacity-50 transition-opacity hover-trigger nav-item">WORK</a>
+            <a href="#about" class="hover:opacity-50 transition-opacity hover-trigger nav-item">STUDIO</a>
+            <a href="#services" class="hover:opacity-50 transition-opacity hover-trigger nav-item">SERVICES</a>
+            <a href="#contact" class="hover:opacity-50 transition-opacity hover-trigger nav-item">CONTACT</a>
+        </div>
+
+        <!-- Mobile Menu Icon (Simple Text) -->
+        <button class="md:hidden text-sm font-medium hover-trigger nav-item">MENU</button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative w-full h-screen flex flex-col justify-center px-6 md:px-12 overflow-hidden">
+        <!-- Background Image with Parallax -->
+        <div class="absolute inset-0 z-0 bg-stone-200">
+            <img 
+                src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2700&auto=format&fit=crop" 
+                alt="Minimalist Interior" 
+                class="w-full h-full object-cover opacity-90 hero-bg"
+            >
+            <div class="absolute inset-0 bg-stone-50/20"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl pt-20">
+            <div class="line-mask mb-2">
+                <p class="hero-anim text-sm md:text-base font-medium uppercase tracking-[0.2em] mb-4 text-stone-800">Architectural Visualization</p>
+            </div>
+            <div class="line-mask">
+                <h1 class="hero-anim font-serif text-5xl md:text-8xl lg:text-9xl leading-[0.9] text-stone-900 mb-6">
+                    Translating <br> <span class="italic font-light">blueprints</span> into <br> reality.
+                </h1>
+            </div>
+            
+            <div class="mt-12 hero-anim opacity-0">
+                <a href="#work" class="hover-trigger inline-flex items-center gap-4 text-sm font-medium tracking-widest border-b border-stone-900 pb-1 hover:pb-2 transition-all duration-300">
+                    VIEW SELECTED WORKS
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 11L11 1M11 1H3M11 1V9" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PORTFOLIO SECTION -->
+    <section id="work" class="py-24 md:py-32 px-6 md:px-12 bg-stone-50">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 md:mb-24">
+            <h2 class="section-title font-serif text-4xl md:text-6xl text-stone-900">Selected Works</h2>
+            <div class="flex gap-6 mt-6 md:mt-0 text-xs md:text-sm font-medium text-stone-500 uppercase tracking-wider">
+                <button class="text-stone-900 border-b border-stone-900 hover-trigger">All</button>
+                <button class="hover:text-stone-900 hover-trigger transition-colors">Residential</button>
+                <button class="hover:text-stone-900 hover-trigger transition-colors">Commercial</button>
+                <button class="hover:text-stone-900 hover-trigger transition-colors">Hospitality</button>
+            </div>
+        </div>
+
+        <!-- Masonry Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-y-16 md:gap-y-32 gap-x-12">
+            
+            <!-- Project 1 -->
+            <div class="project-card group cursor-pointer hover-trigger">
+                <div class="overflow-hidden w-full aspect-[4/5] md:aspect-[3/4] mb-6">
+                    <img 
+                        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1974&auto=format&fit=crop" 
+                        alt="Modern Residential Living Room" 
+                        class="project-img w-full h-full object-cover"
+                    >
+                </div>
+                <div class="flex justify-between items-baseline border-t border-stone-300 pt-4">
+                    <div>
+                        <h3 class="font-serif text-2xl md:text-3xl mb-1 group-hover:italic transition-all">Nordic Penthouse</h3>
+                        <p class="text-xs uppercase tracking-wider text-stone-500">Residential / Oslo</p>
+                    </div>
+                    <span class="text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">2024</span>
+                </div>
+            </div>
+
+            <!-- Project 2 (Offset for masonry feel) -->
+            <div class="project-card group cursor-pointer hover-trigger md:mt-24">
+                <div class="overflow-hidden w-full aspect-[4/3] mb-6">
+                    <img 
+                        src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2301&auto=format&fit=crop" 
+                        alt="Corporate Office Lobby" 
+                        class="project-img w-full h-full object-cover"
+                    >
+                </div>
+                <div class="flex justify-between items-baseline border-t border-stone-300 pt-4">
+                    <div>
+                        <h3 class="font-serif text-2xl md:text-3xl mb-1 group-hover:italic transition-all">Aura Headquarters</h3>
+                        <p class="text-xs uppercase tracking-wider text-stone-500">Commercial / Interior</p>
+                    </div>
+                    <span class="text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">2023</span>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card group cursor-pointer hover-trigger">
+                <div class="overflow-hidden w-full aspect-square mb-6">
+                    <img 
+                        src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop" 
+                        alt="Luxury Hotel Suite" 
+                        class="project-img w-full h-full object-cover"
+                    >
+                </div>
+                <div class="flex justify-between items-baseline border-t border-stone-300 pt-4">
+                    <div>
+                        <h3 class="font-serif text-2xl md:text-3xl mb-1 group-hover:italic transition-all">The Othello Suite</h3>
+                        <p class="text-xs uppercase tracking-wider text-stone-500">Hospitality / CGI</p>
+                    </div>
+                    <span class="text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">2024</span>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="project-card group cursor-pointer hover-trigger md:mt-24">
+                <div class="overflow-hidden w-full aspect-[4/5] mb-6">
+                    <img 
+                        src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?q=80&w=1992&auto=format&fit=crop" 
+                        alt="Minimalist Kitchen Detail" 
+                        class="project-img w-full h-full object-cover"
+                    >
+                </div>
+                <div class="flex justify-between items-baseline border-t border-stone-300 pt-4">
+                    <div>
+                        <h3 class="font-serif text-2xl md:text-3xl mb-1 group-hover:italic transition-all">Casa V</h3>
+                        <p class="text-xs uppercase tracking-wider text-stone-500">Residential / Detail Study</p>
+                    </div>
+                    <span class="text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">2023</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 md:py-32 px-6 md:px-12 bg-stone-100">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+            <div class="md:col-span-5">
+                <div class="overflow-hidden h-full min-h-[400px]">
+                    <img 
+                        src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?q=80&w=2068&auto=format&fit=crop" 
+                        alt="Abstract Light and Shadow" 
+                        class="w-full h-full object-cover grayscale opacity-80"
+                    >
+                </div>
+            </div>
+            <div class="md:col-span-7 flex flex-col justify-center">
+                <span class="text-xs font-bold uppercase tracking-widest text-stone-400 mb-6">About The Studio</span>
+                <h2 class="font-serif text-4xl md:text-5xl leading-tight mb-8 text-stone-900">
+                    Crafting <span class="italic text-stone-500">digital atmospheres</span> for visionary designers.
+                </h2>
+                <div class="space-y-6 text-stone-600 font-light text-lg max-w-xl">
+                    <p>
+                        I am a professional 3D Architectural Visualizer with over 2.5 years of specialized experience partnering with interior design firms and architecture studios.
+                    </p>
+                    <p>
+                        My work is not just about placing furniture; it is about simulating light, texture, and mood to evoke a specific emotional response. I help designers bridge the gap between concept and client approval through photorealistic imagery that tells a compelling story.
+                    </p>
+                </div>
+                
+                <div class="mt-12 flex gap-12">
+                    <div>
+                        <span class="block text-3xl font-serif text-stone-900">2.5+</span>
+                        <span class="text-xs uppercase tracking-wider text-stone-500">Years Exp</span>
+                    </div>
+                    <div>
+                        <span class="block text-3xl font-serif text-stone-900">40+</span>
+                        <span class="text-xs uppercase tracking-wider text-stone-500">Projects Delivered</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-24 md:py-32 px-6 md:px-12 bg-stone-900 text-stone-50">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="font-serif text-4xl mb-16 text-center">Services</h2>
+            
+            <div class="divide-y divide-stone-800">
+                <!-- Service Item -->
+                <div class="service-item group py-8 flex flex-col md:flex-row justify-between md:items-center hover-trigger cursor-pointer">
+                    <h3 class="text-2xl md:text-3xl font-light group-hover:italic transition-all duration-300">Architectural Visualization</h3>
+                    <p class="text-stone-500 text-sm mt-2 md:mt-0 group-hover:text-stone-300 transition-colors">Exterior & Interior CGI</p>
+                </div>
+
+                <!-- Service Item -->
+                <div class="service-item group py-8 flex flex-col md:flex-row justify-between md:items-center hover-trigger cursor-pointer">
+                    <h3 class="text-2xl md:text-3xl font-light group-hover:italic transition-all duration-300">Interior Styling 3D</h3>
+                    <p class="text-stone-500 text-sm mt-2 md:mt-0 group-hover:text-stone-300 transition-colors">Furniture & Decor composition</p>
+                </div>
+
+                <!-- Service Item -->
+                <div class="service-item group py-8 flex flex-col md:flex-row justify-between md:items-center hover-trigger cursor-pointer">
+                    <h3 class="text-2xl md:text-3xl font-light group-hover:italic transition-all duration-300">Lighting & Mood Studies</h3>
+                    <p class="text-stone-500 text-sm mt-2 md:mt-0 group-hover:text-stone-300 transition-colors">Day, Night, & Dusk setups</p>
+                </div>
+
+                <!-- Service Item -->
+                <div class="service-item group py-8 flex flex-col md:flex-row justify-between md:items-center hover-trigger cursor-pointer">
+                    <h3 class="text-2xl md:text-3xl font-light group-hover:italic transition-all duration-300">Design Support</h3>
+                    <p class="text-stone-500 text-sm mt-2 md:mt-0 group-hover:text-stone-300 transition-colors">For Studios & Architects</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 md:py-32 px-6 md:px-12 bg-stone-50 min-h-screen flex flex-col justify-between">
+        <div>
+            <h2 class="font-serif text-5xl md:text-7xl lg:text-8xl text-stone-900 leading-none mb-12">
+                Let's visualize <br> <span class="italic text-stone-400">your vision.</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                <div>
+                    <p class="text-stone-600 mb-8 max-w-md">Currently accepting freelance commissions and studio collaborations. Available for remote work worldwide.</p>
+                    
+                    <a href="mailto:hello@yourstudio.com" class="hover-trigger block text-2xl md:text-3xl font-serif italic border-b border-stone-300 pb-2 mb-8 hover:text-stone-500 transition-colors w-max">
+                        hello@yourstudio.com
+                    </a>
+
+                    <div class="flex gap-6 text-sm font-medium tracking-widest uppercase">
+                        <a href="#" class="hover-trigger hover:line-through">LinkedIn</a>
+                        <a href="#" class="hover-trigger hover:line-through">Instagram</a>
+                        <a href="#" class="hover-trigger hover:line-through">WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- Simple Contact Form -->
+                <form class="space-y-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-stone-500 mb-2">Name</label>
+                        <input type="text" class="w-full bg-transparent border-b border-stone-300 py-3 focus:outline-none focus:border-stone-900 transition-colors hover-trigger">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-stone-500 mb-2">Email</label>
+                        <input type="email" class="w-full bg-transparent border-b border-stone-300 py-3 focus:outline-none focus:border-stone-900 transition-colors hover-trigger">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-stone-500 mb-2">Project Details</label>
+                        <textarea rows="3" class="w-full bg-transparent border-b border-stone-300 py-3 focus:outline-none focus:border-stone-900 transition-colors hover-trigger"></textarea>
+                    </div>
+                    <button class="hover-trigger mt-8 px-8 py-3 bg-stone-900 text-white text-sm tracking-widest uppercase hover:bg-stone-800 transition-colors">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <footer class="mt-24 pt-8 border-t border-stone-200 flex flex-col md:flex-row justify-between text-xs text-stone-400 uppercase tracking-widest">
+            <span>© 2025 Your Name. All Rights Reserved.</span>
+            <span class="mt-2 md:mt-0">Architectural Visualization Portfolio</span>
+        </footer>
+    </section>
+
+    <script>
+        // REGISTER GSAP
+        gsap.registerPlugin(ScrollTrigger);
+
+        // CUSTOM CURSOR LOGIC
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        const hoverTriggers = document.querySelectorAll('.hover-trigger');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            // Cursor Dot follows instantly
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            // Cursor Outline follows with delay
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Add hover effect to interactive elements
+        hoverTriggers.forEach(trigger => {
+            trigger.addEventListener('mouseenter', () => {
+                document.body.classList.add('hovering');
+            });
+            trigger.addEventListener('mouseleave', () => {
+                document.body.classList.remove('hovering');
+            });
+        });
+
+        // LOADING SCREEN ANIMATION
+        const tl = gsap.timeline();
+
+        tl.to(".load-text", {
+            opacity: 1,
+            duration: 1,
+            y: 0,
+            ease: "power2.out"
+        })
+        .to(".load-text", {
+            opacity: 0,
+            duration: 0.5,
+            delay: 0.5
+        })
+        .to(".loader", {
+            y: "-100%",
+            duration: 1,
+            ease: "power4.inOut"
+        })
+        // HERO ANIMATIONS START AFTER LOADER
+        .from(".hero-bg", {
+            scale: 1.1,
+            duration: 2,
+            ease: "power2.out"
+        }, "-=0.5")
+        .from(".hero-anim", {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power3.out"
+        }, "-=1.5");
+
+
+        // SCROLL ANIMATIONS (SECTIONS)
+        
+        // Project Cards Reveal
+        gsap.utils.toArray('.project-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                ease: "power3.out"
+            });
+        });
+
+        // Section Titles Reveal
+        gsap.utils.toArray('.section-title').forEach(title => {
+            gsap.from(title, {
+                scrollTrigger: {
+                    trigger: title,
+                    start: "top 80%",
+                },
+                y: 30,
+                opacity: 0,
+                duration: 1,
+                ease: "power2.out"
+            });
+        });
+
+        // Navbar Color Change on Scroll (Mix blend mode handles most, but this adds control)
+        ScrollTrigger.create({
+            trigger: "header",
+            start: "bottom top",
+            onEnter: () => document.getElementById("navbar").classList.remove("mix-blend-difference"),
+            onLeaveBack: () => document.getElementById("navbar").classList.add("mix-blend-difference"),
+        });
+        
+        // Navbar text color adjustment for Services section (Dark background)
+        ScrollTrigger.create({
+            trigger: "#services",
+            start: "top 50px",
+            end: "bottom 50px",
+            onEnter: () => {
+                document.getElementById("navbar").classList.remove("text-stone-900");
+                document.getElementById("navbar").classList.add("text-stone-50");
+            },
+            onLeave: () => {
+                document.getElementById("navbar").classList.add("text-stone-900");
+                document.getElementById("navbar").classList.remove("text-stone-50");
+            },
+            onEnterBack: () => {
+                document.getElementById("navbar").classList.remove("text-stone-900");
+                document.getElementById("navbar").classList.add("text-stone-50");
+            },
+            onLeaveBack: () => {
+                document.getElementById("navbar").classList.add("text-stone-900");
+                document.getElementById("navbar").classList.remove("text-stone-50");
+            }
+        });
+
+    </script>
+</body>
+</html>
